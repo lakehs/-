@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>김포호수고 2-10 | 2학기 수행공지방</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --main: #2457a6;
+      --main-dark: #163b76;
+      --bg: #f4f7fb;
+      --text: #172033;
+      --sub: #687386;
+      --line: #e5e9f0;
+    }
+
+    body {
+      font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        Arial,
+        sans-serif;
+
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    header {
+      background:
+        linear-gradient(
+          135deg,
+          var(--main-dark),
+          var(--main)
+        );
+
+      color: white;
+      padding: 55px 20px 80px;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .school {
+      font-size: 15px;
+      opacity: 0.8;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: 17px;
+      opacity: 0.9;
+    }
+
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    main {
+      max-width: 1100px;
+      margin: -40px auto 60px;
+      padding: 0 20px;
+    }
+
+
+    /* =========================
+       NOTICE
+    ========================= */
+
+    .notice {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 25px;
+
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.07);
+
+      border-left: 6px solid var(--main);
+    }
+
+    .notice-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+
+    .notice p {
+      color: var(--sub);
+      font-size: 14px;
+    }
+
+
+    /* =========================
+       SEARCH
+    ========================= */
+
+    .search-box {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+
+      box-shadow:
+        0 8px 25px rgba(0,0,0,0.05);
+
+      margin-bottom: 25px;
+    }
+
+    .search-box input {
+      width: 100%;
+
+      padding: 15px 17px;
+
+      border:
+        1px solid var(--line);
+
+      border-radius: 13px;
+
+      font-size: 16px;
+
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--main);
+    }
+
+
+    /* =========================
+       CATEGORY
+    ========================= */
+
+    .category-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: none;
+
+      background: #edf2fa;
+      color: #385070;
+
+      padding: 10px 17px;
+
+      border-radius: 999px;
+
+      cursor: pointer;
+
+      font-size: 14px;
+      font-weight: 700;
+
+      transition:
+        0.2s ease;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background: var(--main);
+      color: white;
+    }
+
+
+    /* =========================
+       CATEGORY DESCRIPTION
+    ========================= */
+
+    .category-info {
+      margin: 25px 0 15px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 10px;
+    }
+
+    .category-info h2 {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .count {
+      color: #7b8595;
+      font-size: 14px;
+    }
+
+
+    /* =========================
+       ASSIGNMENTS
+    ========================= */
+
+    .assignment-list {
+      display: grid;
+
+      grid-template-columns:
+        repeat(
+          auto-fit,
+          minmax(280px, 1fr)
+        );
+
+      gap: 18px;
+    }
+
+    .assignment {
+      background: white;
+
+      border-radius: 19px;
+
+      padding: 22px;
+
+      box-shadow:
+        0 8px 25px rgba(0,0,0,0.05);
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+      border: 1px solid transparent;
+    }
+
+    .assignment:hover {
+      transform: translateY(-4px);
+
+      box-shadow:
+        0 13px 30px rgba(0,0,0,0.09);
+
+      border-color: #dfe6f2;
+    }
+
+
+    /* =========================
+       BADGES
+    ========================= */
+
+    .badges {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+
+      margin-bottom: 13px;
+    }
+
+    .category-badge {
+      display: inline-block;
+
+      background: #eaf1ff;
+      color: var(--main);
+
+      padding: 5px 10px;
+
+      border-radius: 8px;
+
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .subject-badge {
+      display: inline-block;
+
+      background: #f0f1f4;
+      color: #596273;
+
+      padding: 5px 10px;
+
+      border-radius: 8px;
+
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+
+    /* =========================
+       CARD
+    ========================= */
+
+    .assignment h3 {
+      font-size: 20px;
+      line-height: 1.35;
+
+      margin-bottom: 9px;
+
+      letter-spacing: -0.5px;
+    }
+
+    .description {
+      color: var(--sub);
+
+      font-size: 14px;
+
+      min-height: 48px;
+
+      margin-bottom: 17px;
+    }
+
+
+    /* =========================
+       CARD INFO
+    ========================= */
+
+    .info {
+      display: flex;
+
+      justify-content:
+        space-between;
+
+      align-items: center;
+
+      gap: 10px;
+
+      border-top:
+        1px solid #edf0f5;
+
+      padding-top: 15px;
+
+      font-size: 13px;
+    }
+
+    .deadline {
+      color: #555f70;
+    }
+
+    .status {
+      font-weight: 800;
+    }
+
+    .upcoming {
+      color: #18794e;
+    }
+
+    .soon {
+      color: #d48400;
+    }
+
+    .finished {
+      color: #8b929d;
+    }
+
+
+    /* =========================
+       NO RESULT
+    ========================= */
+
+    .no-result {
+      display: none;
+
+      text-align: center;
+
+      background: white;
+
+      border-radius: 18px;
+
+      padding: 45px 20px;
+
+      color: #7b8595;
+    }
+
+
+    /* =========================
+       ADMIN
+    ========================= */
+
+    .admin {
+      margin-top: 40px;
+
+      background: #111827;
+      color: white;
+
+      border-radius: 20px;
+
+      padding: 25px;
+    }
+
+    .admin h2 {
+      font-size: 20px;
+      margin-bottom: 7px;
+    }
+
+    .admin p {
+      color: #b8c0cc;
+      font-size: 13px;
+    }
+
+    .code {
+      margin-top: 18px;
+
+      background: #020617;
+
+      border-radius: 13px;
+
+      padding: 18px;
+
+      overflow-x: auto;
+
+      font-family:
+        Consolas,
+        monospace;
+
+      font-size: 12px;
+
+      color: #dbeafe;
+
+      white-space: pre;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      text-align: center;
+
+      padding: 30px 20px;
+
+      color: #8a94a5;
+
+      font-size: 12px;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 600px) {
+
+      header {
+        padding:
+          42px
+          18px
+          70px;
+      }
+
+      main {
+        padding: 0 14px;
+      }
+
+      .assignment-list {
+        grid-template-columns: 1fr;
+      }
+
+      .category-info h2 {
+        font-size: 21px;
+      }
+
+      .filter-btn {
+        font-size: 13px;
+        padding: 9px 13px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+  <div class="header-inner">
+
+    <div class="school">
+      김포호수고등학교 · 2학년 10반
+    </div>
+
+    <h1>
+      2-10<br>
+      2학기 수행공지방
+    </h1>
+
+    <div class="subtitle">
+      우리 반 수행평가 일정과 준비사항을 한눈에 확인하세요.
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<main>
+
+
+<!-- =========================
+     NOTICE
+========================= -->
+
+<section class="notice">
+
+  <div class="notice-title">
+    📢 수행평가 공지 확인
+  </div>
+
+  <p>
+    수행평가 일정 및 내용은 담당 교과 선생님의
+    공식 안내가 우선입니다.
+    일정이 변경될 수 있으니 제출 전에 반드시 확인하세요.
+  </p>
+
+</section>
+
+
+
+<!-- =========================
+     SEARCH
+========================= -->
+
+<section class="search-box">
+
+  <div class="category-title">
+    과목 영역
+  </div>
+
+  <div class="filters">
+
+    <button
+      class="filter-btn active"
+      onclick="filterAssignments('전체', this)">
+      전체
+    </button>
+
+    <button
+      class="filter-btn"
+      onclick="filterAssignments('기초', this)">
+      📘 기초
+    </button>
+
+    <button
+      class="filter-btn"
+      onclick="filterAssignments('탐구', this)">
+      🔬 탐구
+    </button>
+
+    <button
+      class="filter-btn"
+      onclick="filterAssignments('체육·예술', this)">
+      🎨 체육·예술
+    </button>
+
+    <button
+      class="filter-btn"
+      onclick="filterAssignments('생활·교양', this)">
+      💡 생활·교양
+    </button>
+
+  </div>
+
+
+  <br>
+
+
+  <input
+    type="text"
+    id="search"
+    placeholder="🔎 과목이나 수행평가를 검색하세요."
+  >
+
+</section>
+
+
+
+<!-- =========================
+     CATEGORY TITLE
+========================= -->
+
+<div class="category-info">
+
+  <h2 id="categoryTitle">
+    전체 수행평가
+  </h2>
+
+  <div
+    class="count"
+    id="assignmentCount">
+    0개의 수행평가
+  </div>
+
+</div>
+
+
+
+<!-- =========================
+     ASSIGNMENT LIST
+========================= -->
+
+<section
+  class="assignment-list"
+  id="assignmentList">
+
+
+
+<!-- 기초 -->
+
+<article
+  class="assignment"
+  data-category="기초"
+  data-subject="국어"
+  data-title="문학 작품 발표">
+
+  <div class="badges">
+
+    <span class="category-badge">
+      📘 기초
+    </span>
+
+    <span class="subject-badge">
+      국어
+    </span>
+
+  </div>
+
+  <h3>
+    문학 작품 발표
+  </h3>
+
+  <div class="description">
+    지정된 문학 작품을 읽고 작품의 특징과
+    자신의 생각을 발표합니다.
+  </div>
+
+  <div class="info">
+
+    <span class="deadline">
+      📅 2026.09.10
+    </span>
+
+    <span class="status soon">
+      준비 중
+    </span>
+
+  </div>
+
+</article>
+
+
+
+<article
+  class="assignment"
+  data-category="기초"
+  data-subject="수학"
+  data-title="수학 탐구 보고서">
+
+  <div class="badges">
+
+    <span class="category-badge">
+      📘 기초
+    </span>
+
+    <span class="subject-badge">
+      수학
+    </span>
+
+  </div>
+
+  <h3>
+    수학 탐구 보고서
+  </h3>
+
+  <div class="description">
+    수학 개념을 활용하여 주제를 선정하고
+    탐구 결과를 보고서로 작성합니다.
+  </div>
+
+  <div class="info">
+
+    <span class="deadline">
+      📅 2026.09.18
+    </span>
+
+    <span class="status upcoming">
+      예정
+    </span>
+
+  </div>
+
+</article>
+
+
+
+<article
+  class="assignment"
+  data-category="기초"
+  data-subject="영어"
+  data-title="English Presentation">
+
+  <div class="badges">
+
+    <span class="category-badge">
+      📘 기초
+    </span>
+
+    <span class="subject-badge">
+      영어
+    </span>
+
+  </div>
+
+  <h3>
+    English Presentation
+  </h3>
+
+  <div class="description">
+    주어진 주제에 대한 영어 발표를 준비합니다.
+  </div>
+
+  <div class="info">
+
+    <span class="deadline">
+      📅 2026.09.25
+    </span>
+
+    <span class="status upcoming">
+      예정
+    </span>
+
+  </div>
+
+</article>
+
+
+
+<!-- 탐구 -->
+
+<article
+  class="assignment"
+  data-category="탐구"
+  data-subject="사회"
+  data-title="사회 현상 탐구 발표">
+
+  <div class="badges">
+
+    <span class="category-badge">
+      🔬 탐구
+    </span>
+
+    <span class="subject-badge">
+      사회
+    </span>
+
+  </div>
+
+  <h3>
+    사회 현상 탐구 발표
+  </h3>
+
+  <div class="description">
+    하나의 사회 현상을 선정하여 자료를 조사하고
+    탐구 결과를 발표합니다.
+  </div>
+
+  <div class="info">
+
+    <span class="deadline">
+      📅 2026.10.02
+    </span>
+
+    <span class="status upcoming">
+      예정
+    </span>
+
+  </div>
+
+</article>
+
+
+
+<article
+  class="assignment"
+  data-category="탐구"
+  data-subject="과학"
+  data-title="과학 실험 보고서">
+
+  <div class="badges">
+
+    <span class="category-badge">
+      🔬 탐구
+    </span>
+
+    <span class="subject-badge">
+      과학
+    </span>
+
+  </div>
+
+  <h3>
+    과학 실험 보고서
+  </h3>
+
+  <div class="description">
+    수업에서 진행한 실험 결과를 바탕으로
+    실험 보고서를 작성합니다.
+  </div>
+
+  <div class="info">
+
+    <span class="deadline">
+      📅 2026.10.15
+    </span>
+
+    <span class="status upcoming">
+      예정
+    </span>
+
+  </div>
+
+</article>
+
+
+
+<article
+  class="assignment"
+  data-category="탐구"
+  data-subject="생명과학"
+  data-title="생명과학 탐구">
+
+  <div class="badges">
+
+    <span class="category-badge">
+      🔬 탐구
+    </span>
+
+    <span class="subject-badge">
+      생명과학
+    </span>
+
+  </div>
+
+  <h3>
+    생명과학 탐구 활동
+  </h3>
+
+  <div class="description">
+    생명과학과 관련된 주제를 선정하여
+    자료를 조사하고 탐구합니다.
+  </div>
+
+  <div class="info">
+
+    <span class="deadline">
+      📅 추후 공지
+    </span>
+
+    <span class="status upcoming">
+      예정
+    </span>
+
+  </div>
+
+</article>
+
+
+
+<!-- 체육·예술 -->
+
+<article
+  class="assignment"
+  data-category="체육·예술"
+  data-subject="체육"
+  data-title="체육 수행평가">
+
+  <div class="badges">
+
+    <span class="category-badge">
+      🎨 체육·예술
+    </span>
+
+    <span class="subject-badge">
+      체육
+    </span>
+
+  </div>
+
+  <h3>
+    체육 2학기 수행평가
+  </h3>
+
+  <div class="description">
+    담당 교과 선생님의 안내에 따라
+    수행평가를 준비합니다.
+  </div>
+
+  <div class="info">
+
+    <span class="deadline">
+      📅 추후 공지
+    </span>
+
+    <span class="status upcoming">
+      예정
+    </span>
+
+  </div>
+
+</article>
+
+
+
+<article
+  class="assignment"
+  data-category="체육·예술"
+  data-subject="음악"
+  data-title="음악 수행평가">
+
+  <div class="badges">
+
+    <span class="category-badge">
+      🎨 체육·예술
+    </span>
+
+    <span class="subject-badge">
+      음악
+    </span>
+
+  </div>
+
+  <h3>
+    음악 수행평가
+  </h3>
+
+  <div class="description">
+    음악 수업에서 안내된 수행평가를
+    준비합니다.
+  </div>
+
+  <div class="info">
+
+    <span class="deadline">
+      📅 추후 공지
+    </span>
+
+    <span class="status upcoming">
+      예정
+    </span>
+
+  </div>
+
+</article>
+
+
+
+<!-- 생활·교양 -->
+
+<article
+  class="assignment"
+  data-category="생활·교양"
+  data-subject="정보"
+  data-title="정보 수행평가">
+
+  <div class="badges">
+
+    <span class="category-badge">
+      💡 생활·교양
+    </span>
+
+    <span class="subject-badge">
+      정보
+    </span>
+
+  </div>
+
+  <h3>
+    정보 수행평가
+  </h3>
+
+  <div class="description">
+    정보 교과에서 배운 내용을 활용하여
+    주어진 과제를 수행합니다.
+  </div>
+
+  <div class="info">
+
+    <span class="deadline">
+      📅 추후 공지
+    </span>
+
+    <span class="status upcoming">
+      예정
+    </span>
+
+  </div>
+
+</article>
+
+
+
+<article
+  class="assignment"
+  data-category="생활·교양"
+  data-subject="제2외국어"
+  data-title="제2외국어 수행평가">
+
+  <div class="badges">
+
+    <span class="category-badge">
+      💡 생활·교양
+    </span>
+
+    <span class="subject-badge">
+      제2외국어
+    </span>
+
+  </div>
+
+  <h3>
+    제2외국어 수행평가
+  </h3>
+
+  <div class="description">
+    수업에서 배운 표현과 내용을 활용하여
+    수행평가를 준비합니다.
+  </div>
+
+  <div class="info">
+
+    <span class="deadline">
+      📅 추후 공지
+    </span>
+
+    <span class="status upcoming">
+      예정
+    </span>
+
+  </div>
+
+</article>
+
+
+
+</section>
+
+
+
+<div
+  class="no-result"
+  id="noResult">
+
+  🔎 검색 결과가 없습니다.
+
+</div>
+
+
+
+<!-- =========================
+     ADMIN GUIDE
+========================= -->
+
+<section class="admin">
+
+  <h2>
+    ⚙️ 수행평가 추가 방법
+  </h2>
+
+  <p>
+    아래 형식을 복사한 뒤 수행평가 목록에 추가하세요.
+  </p>
+
+  <div class="code">
+&lt;article
+  class="assignment"
+  data-category="탐구"
+  data-subject="과학"
+  data-title="수행평가 제목"&gt;
+
+  &lt;div class="badges"&gt;
+
+    &lt;span class="category-badge"&gt;
+      🔬 탐구
+    &lt;/span&gt;
+
+    &lt;span class="subject-badge"&gt;
+      과학
+    &lt;/span&gt;
+
+  &lt;/div&gt;
+
+  &lt;h3&gt;
+    수행평가 제목
+  &lt;/h3&gt;
+
+  &lt;div class="description"&gt;
+    수행평가 설명
+  &lt;/div&gt;
+
+  &lt;div class="info"&gt;
+
+    &lt;span class="deadline"&gt;
+      📅 2026.00.00
+    &lt;/span&gt;
+
+    &lt;span class="status upcoming"&gt;
+      예정
+    &lt;/span&gt;
+
+  &lt;/div&gt;
+
+&lt;/article&gt;
+  </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  김포호수고등학교 2학년 10반<br>
+  2학기 수행공지방
+
+</footer>
+
+
+
+<script>
+
+  let currentFilter = "전체";
+
+
+  /* =========================
+     FILTER
+  ========================= */
+
+  function filterAssignments(
+    category,
+    button
+  ) {
+
+    currentFilter = category;
+
+    document
+      .querySelectorAll(".filter-btn")
+      .forEach(btn => {
+
+        btn.classList.remove("active");
+
+      });
+
+    button.classList.add("active");
+
+    updateAssignments();
+
+  }
+
+
+
+  /* =========================
+     SEARCH + FILTER
+  ========================= */
+
+  function updateAssignments() {
+
+    const searchText =
+      document
+        .getElementById("search")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const assignments =
+      document
+        .querySelectorAll(".assignment");
+
+
+    let visibleCount = 0;
+
+
+    assignments.forEach(card => {
+
+      const category =
+        card.dataset.category;
+
+      const subject =
+        card.dataset.subject
+          .toLowerCase();
+
+      const title =
+        card.dataset.title
+          .toLowerCase();
+
+
+      const categoryMatch =
+        currentFilter === "전체"
+        ||
+        category === currentFilter;
+
+
+      const searchMatch =
+        subject.includes(searchText)
+        ||
+        title.includes(searchText);
+
+
+      if (
+        categoryMatch
+        &&
+        searchMatch
+      ) {
+
+        card.style.display = "";
+
+        visibleCount++;
+
+      } else {
+
+        card.style.display = "none";
+
+      }
+
+    });
+
+
+    /* 개수 */
+
+    document
+      .getElementById("assignmentCount")
+      .textContent =
+        `${visibleCount}개의 수행평가`;
+
+
+    /* 제목 */
+
+    const title =
+      document
+        .getElementById("categoryTitle");
+
+
+    if (
+      currentFilter === "전체"
+      &&
+      searchText === ""
+    ) {
+
+      title.textContent =
+        "전체 수행평가";
+
+    } else if (
+      searchText !== ""
+    ) {
+
+      title.textContent =
+        `"${searchText}" 검색 결과`;
+
+    } else {
+
+      title.textContent =
+        `${currentFilter} 수행평가`;
+
+    }
+
+
+    /* 검색 결과 없음 */
+
+    const noResult =
+      document
+        .getElementById("noResult");
+
+
+    if (visibleCount === 0) {
+
+      noResult.style.display =
+        "block";
+
+    } else {
+
+      noResult.style.display =
+        "none";
+
+    }
+
+  }
+
+
+
+  /* =========================
+     SEARCH EVENT
+  ========================= */
+
+  document
+    .getElementById("search")
+    .addEventListener(
+      "input",
+      updateAssignments
+    );
+
+
+  /* =========================
+     INITIAL
+  ========================= */
+
+  updateAssignments();
+
+</script>
+
+
+</body>
+</html>    >
+      <div class="subject">수학</div>
+
+      <h2>수학 탐구 보고서</h2>
+
+      <div class="description">
+        수학 개념을 활용한 주제를 선정하여 탐구 보고서를 작성합니다.
+      </div>
+
+      <div class="info">
+        <span class="deadline">
+          📅 2026.09.18
+        </span>
+
+        <span class="status upcoming">
+          예정
+        </span>
+      </div>
+    </article>
+
+
+    <article
+      class="assignment"
+      data-subject="영어"
+      data-title="영어 프레젠테이션"
+    >
+      <div class="subject">영어</div>
+
+      <h2>English Presentation</h2>
+
+      <div class="description">
+        주어진 주제에 대한 영어 발표를 준비합니다.
+      </div>
+
+      <div class="info">
+        <span class="deadline">
+          📅 2026.09.25
+        </span>
+
+        <span class="status upcoming">
+          예정
+        </span>
+      </div>
+    </article>
+
+
+    <article
+      class="assignment"
+      data-subject="사회"
+      data-title="사회 탐구 발표"
+    >
+      <div class="subject">사회</div>
+
+      <h2>사회 현상 탐구 발표</h2>
+
+      <div class="description">
+        사회 현상을 하나 선정하여 자료를 조사하고 발표합니다.
+      </div>
+
+      <div class="info">
+        <span class="deadline">
+          📅 2026.10.02
+        </span>
+
+        <span class="status upcoming">
+          예정
+        </span>
+      </div>
+    </article>
+
+
+    <article
+      class="assignment"
+      data-subject="과학"
+      data-title="과학 실험 보고서"
+    >
+      <div class="subject">과학</div>
+
+      <h2>과학 실험 보고서</h2>
+
+      <div class="description">
+        수업에서 진행한 실험 결과를 바탕으로 보고서를 작성합니다.
+      </div>
+
+      <div class="info">
+        <span class="deadline">
+          📅 2026.10.15
+        </span>
+
+        <span class="status upcoming">
+          예정
+        </span>
+      </div>
+    </article>
+
+
+    <article
+      class="assignment"
+      data-subject="기타"
+      data-title="체육 수행평가"
+    >
+      <div class="subject">기타</div>
+
+      <h2>체육 2학기 수행평가</h2>
+
+      <div class="description">
+        담당 교과 선생님의 안내에 따라 수행평가를 준비합니다.
+      </div>
+
+      <div class="info">
+        <span class="deadline">
+          📅 추후 공지
+        </span>
+
+        <span class="status upcoming">
+          예정
+        </span>
+      </div>
+    </article>
+
+
+  </section>
+
+
+  <!-- 관리자 안내 -->
+  <section class="admin">
+
+    <h2>⚙️ 공지 추가 방법</h2>
+
+    <p>
+      새로운 수행평가가 생기면 아래 형식을 복사해서
+      &lt;section class="assignment-list"&gt; 안에 추가하세요.
+    </p>
+
+    <div class="code">
+&lt;article class="assignment"
+ data-subject="과목"
+ data-title="수행평가 제목"&gt;
+
+  &lt;div class="subject"&gt;과목&lt;/div&gt;
+
+  &lt;h2&gt;수행평가 제목&lt;/h2&gt;
+
+  &lt;div class="description"&gt;
+    수행평가 설명
+  &lt;/div&gt;
+
+  &lt;div class="info"&gt;
+    &lt;span class="deadline"&gt;
+      📅 2026.00.00
+    &lt;/span&gt;
+
+    &lt;span class="status upcoming"&gt;
+      예정
+    &lt;/span&gt;
+  &lt;/div&gt;
+
+&lt;/article&gt;
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer>
+  김포호수고등학교 2학년 10반 · 2학기 수행공지방
+</footer>
+
+
+<script>
+
+  let currentFilter = "전체";
+
+
+  function filterAssignments(subject, button) {
+
+    currentFilter = subject;
+
+    document.querySelectorAll(".filter-btn")
+      .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    applyFilter();
+
+  }
+
+
+  function applyFilter() {
+
+    const searchText =
+      document.getElementById("search").value
+      .toLowerCase();
+
+    const assignments =
+      document.querySelectorAll(".assignment");
+
+
+    assignments.forEach(card => {
+
+      const subject =
+        card.dataset.subject;
+
+      const title =
+        card.dataset.title.toLowerCase();
+
+      const matchesSubject =
+        currentFilter === "전체"
+        || subject === currentFilter;
+
+      const matchesSearch =
+        title.includes(searchText)
+        || subject.toLowerCase().includes(searchText);
+
+      if (matchesSubject && matchesSearch) {
+        card.style.display = "";
+      } else {
+        card.style.display = "none";
+      }
+
+    });
+
+  }
+
+
+  document
+    .getElementById("search")
+    .addEventListener("input", applyFilter);
+
+</script>
+
+</body>
+</html>
